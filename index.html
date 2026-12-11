@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아침빵 베이커리</title>
+<meta name="claude:search" content="동네 빵집 '아침빵 베이커리'의 한 페이지짜리 웹사이트 예시입니다. 오븐과 빵을 그린 따뜻한 일러스트 히어로, 오늘의 빵 메뉴와 가격, 굽는 시간표, 위치와 영업시간, 예약 문의 폼이 있습니다. 랜딩 페이지, 가게 홈페이지, 베이커리 사이트라고도 부릅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6e4,#1d140d);--ink:light-dark(#2b1a0e,#f6e8d2);--soft:light-dark(#6b5241,#c9b49a);
+--crust:#c8702a;--deep:light-dark(#7a3412,#e08a45);--band:light-dark(#f3d9a8,#2a1d12);--card:light-dark(#fffdf7,#2f2217);--line:light-dark(#e6cfa5,#3e2d1e);--leaf:#2f6b4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.05;margin:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff6e4}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font-size:26px;margin-right:auto;text-decoration:none}
+nav a:not(.logo){text-decoration:none;padding:10px 4px;font-size:16px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{background:var(--band)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.5vw,56px);color:var(--ink)}
+.hero p{max-width:34ch;color:var(--soft);margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--crust);color:#fff;text-decoration:none;font-size:17px;border:0;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--crust);margin-left:8px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.hero svg{width:100%;height:auto;display:block}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:10px}
+.lede{color:var(--soft);margin:0 0 28px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+.item{background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.item svg{width:100%;height:120px;display:block;margin-bottom:12px}
+.item h3{font-size:24px;display:flex;justify-content:space-between;gap:8px}
+.item h3 span{color:var(--deep)}
+.item p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.tag{display:inline-block;margin-top:10px;font-size:14px;padding:2px 10px;border-radius:999px;background:var(--band)}
+.oven{background:var(--deep);color:#fff6e4}
+.oven .lede{color:#f3d9a8}
+.times{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:14px;align-items:center}
+.row b{font-family:Jua,sans-serif;font-weight:400;font-size:24px}
+.bar{background:rgba(255,246,228,.15);border-radius:12px;overflow:hidden}
+.bar div{background:#f3a64b;color:#2b1a0e;padding:8px 14px;border-radius:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px 16px;margin:0}
+dt{color:var(--soft)}dd{margin:0}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+label{display:grid;gap:6px;font-size:15px;color:var(--soft)}
+input,select,textarea{font:16px "Gowun Dodum",sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+#ok{margin:0;color:var(--leaf);font-weight:700;min-height:1.6em}
+footer{background:var(--ink);color:var(--bg);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}.btn.alt{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.steam{animation:none!important}}
+.steam{animation:rise 3.5s ease-in-out infinite}
+.steam:nth-of-type(2){animation-delay:1.2s}
+@keyframes rise{0%{opacity:0;transform:translateY(10px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-24px)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">아침빵</a>
+  <a href="#menu">오늘의 빵</a>
+  <a href="#oven">굽는 시간</a>
+  <a href="#visit">찾아오기</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>매일 새벽 네 시,<br>골목 끝 오븐에 불이 켜집니다</h1>
+    <p>천연발효종으로 하룻밤 숙성한 반죽을 작은 돌오븐에서 굽습니다. 갓 나온 빵 냄새를 따라오세요.</p>
+    <a class="btn" href="#menu">오늘의 빵 보기</a><a class="btn alt" href="#visit">예약하기</a>
+  </div>
+  <svg viewBox="0 0 560 420" role="img" aria-label="돌오븐 앞 나무 선반에 놓인 식빵, 바게트, 크루아상">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7b955"/><stop offset="1" stop-color="#e88a3a"/></linearGradient>
+      <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a2e"/></linearGradient>
+      <linearGradient id="loaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9893c"/><stop offset="1" stop-color="#a8531f"/></linearGradient>
+    </defs>
+    <rect width="560" height="420" rx="28" fill="url(#sky)"/>
+    <circle cx="450" cy="90" r="46" fill="#ffe3a3" opacity=".7"/>
+    <!-- oven -->
+    <path d="M90 300 V170 Q90 70 280 70 Q470 70 470 170 V300 Z" fill="#8d4a26"/>
+    <path d="M110 300 V175 Q110 92 280 92 Q450 92 450 175 V300 Z" fill="#a85d33"/>
+    <g fill="#7a3d1d" opacity=".55">
+      <rect x="130" y="130" width="46" height="20" rx="4"/><rect x="186" y="112" width="46" height="20" rx="4"/><rect x="242" y="104" width="46" height="20" rx="4"/><rect x="298" y="108" width="46" height="20" rx="4"/><rect x="354" y="120" width="46" height="20" rx="4"/><rect x="410" y="140" width="26" height="20" rx="4"/>
+    </g>
+    <path d="M190 300 V215 Q190 160 280 160 Q370 160 370 215 V300 Z" fill="#2a160b"/>
+    <path d="M205 300 Q215 240 245 250 Q260 210 285 245 Q305 220 325 255 Q350 245 355 300 Z" fill="url(#fire)"/>
+    <path class="steam" d="M260 60 q-12 -16 0 -30 q12 -14 0 -28" stroke="#fff6e4" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path class="steam" d="M300 60 q-12 -16 0 -30 q12 -14 0 -28" stroke="#fff6e4" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+    <!-- shelf -->
+    <rect x="30" y="298" width="500" height="26" rx="6" fill="#6b3a1c"/>
+    <rect x="30" y="298" width="500" height="6" rx="3" fill="#8f5530"/>
+    <rect x="0" y="324" width="560" height="96" fill="#5a2f17"/>
+    <ellipse cx="150" cy="300" rx="80" ry="7" fill="#3d1f0e" opacity=".5"/>
+    <ellipse cx="300" cy="300" rx="110" ry="6" fill="#3d1f0e" opacity=".5"/>
+    <ellipse cx="440" cy="300" rx="60" ry="6" fill="#3d1f0e" opacity=".5"/>
+    <!-- loaf -->
+    <path d="M80 298 V250 Q80 215 115 215 Q135 200 150 215 Q170 200 190 215 Q222 215 222 250 V298 Z" fill="url(#loaf)"/>
+    <path d="M90 228 Q115 212 140 226 M150 222 Q172 208 200 226" stroke="#f0b66b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- baguette -->
+    <path d="M190 292 Q300 250 410 268 Q425 278 410 290 Q300 302 200 302 Q180 300 190 292 Z" fill="#c06a2c"/>
+    <path d="M230 284 l24 -10 M280 276 l24 -8 M330 272 l24 -6 M375 272 l20 -4" stroke="#f3c27c" stroke-width="6" stroke-linecap="round"/>
+    <!-- croissant -->
+    <path d="M395 298 Q385 262 420 252 Q440 230 460 252 Q495 262 485 298 Q470 285 460 292 Q440 280 420 292 Q408 285 395 298 Z" fill="#d68a3a"/>
+    <path d="M420 254 Q428 272 426 290 M440 244 V286 M460 254 Q452 272 454 290" stroke="#a8531f" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="40" y="380" fill="#f3d9a8" font-family="Jua, sans-serif" font-size="22">오늘 첫 판 · 오전 7시</text>
+  </svg>
+</div></header>
+
+<section class="band" id="menu"><div class="wrap">
+  <h2>오늘의 빵</h2>
+  <p class="lede">매일 여섯 가지만 굽고, 다 팔리면 문을 닫습니다.</p>
+  <div class="menu" id="list"></div>
+  <p class="note" style="margin-top:18px">가게 이름, 메뉴, 가격은 모두 예시입니다.</p>
+</div></section>
+
+<section class="band oven" id="oven"><div class="wrap">
+  <h2>굽는 시간표</h2>
+  <p class="lede">갓 나온 빵을 원하시면 이 시간에 맞춰 오세요.</p>
+  <div class="times" id="times"></div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap two">
+  <div>
+    <h2>찾아오기</h2>
+    <p class="lede">골목 안쪽 파란 문, 굴뚝에서 김이 나는 집입니다.</p>
+    <dl>
+      <dt>영업시간</dt><dd>화–일 오전 7시 – 오후 7시</dd>
+      <dt>휴무</dt><dd>매주 월요일</dd>
+      <dt>주소</dt><dd>OO시 OO구 빵굽는길 12</dd>
+      <dt>전화</dt><dd>02-555-0142</dd>
+      <dt>주차</dt><dd>가게 앞 2대</dd>
+    </dl>
+  </div>
+  <form id="f">
+    <h3 style="font-size:26px">빵 예약</h3>
+    <label for="nm">이름<input id="nm" required autocomplete="name"></label>
+    <label for="bread">빵 종류<select id="bread"></select></label>
+    <label for="qty">수량<input id="qty" type="number" min="1" max="20" value="1"></label>
+    <label for="day">받으실 날<input id="day" type="date" required></label>
+    <button class="btn" type="submit">예약 요청</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span>© 2026 아침빵 베이커리</span>
+  <span>천연발효 · 국산 밀 · 매일 소량</span>
+</div></footer>
+
+<script>
+{
+  const breads=[
+    {n:'통밀 식빵',p:'6,500',d:'국산 통밀 70%, 고소하고 촉촉한 결',t:'베스트',s:'loaf'},
+    {n:'캄파뉴',p:'8,000',d:'48시간 발효한 묵직한 시골빵',t:'천연발효',s:'round'},
+    {n:'바게트',p:'4,500',d:'바삭한 껍질과 쫄깃한 속',t:'하루 3번',s:'stick'},
+    {n:'버터 크루아상',p:'4,200',d:'발효버터를 27겹 접어 구웠어요',t:'오전 한정',s:'cro'},
+    {n:'무화과 깜빠뉴',p:'9,000',d:'말린 무화과와 호두 듬뿍',t:'주말',s:'round'},
+    {n:'소금빵',p:'3,000',d:'겉은 짭짤, 속은 버터 향 가득',t:'베스트',s:'cro'}
+  ];
+  const art={
+    loaf:'<path d="M60 110 V60 Q60 30 95 30 Q115 15 130 30 Q150 15 170 30 Q200 30 200 60 V110 Z" fill="#c0702e"/><path d="M75 44 Q100 30 120 42 M135 40 Q160 26 185 44" stroke="#f0b66b" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    round:'<ellipse cx="130" cy="72" rx="80" ry="44" fill="#a85a28"/><path d="M80 60 Q130 40 180 60 M90 80 Q130 64 170 80" stroke="#f0c486" stroke-width="5" fill="none" stroke-linecap="round"/>',
+    stick:'<path d="M30 92 Q130 40 230 52 Q245 62 230 74 Q130 100 40 106 Q20 104 30 92 Z" fill="#c06a2c"/><path d="M70 84 l22 -10 M115 70 l24 -8 M162 62 l24 -6" stroke="#f3c27c" stroke-width="6" stroke-linecap="round"/>',
+    cro:'<path d="M60 100 Q50 60 100 48 Q130 20 160 48 Q210 60 200 100 Q180 86 165 94 Q130 80 95 94 Q80 86 60 100 Z" fill="#d68a3a"/><path d="M100 50 Q112 72 108 92 M130 38 V88 M160 50 Q148 72 152 92" stroke="#a8531f" stroke-width="4" fill="none" stroke-linecap="round"/>'
+  };
+  document.getElementById('list').innerHTML=breads.map(b=>`<article class="item"><svg viewBox="0 0 260 120" aria-hidden="true"><ellipse cx="130" cy="112" rx="100" ry="6" fill="#000" opacity=".12"/>${art[b.s]}</svg><h3>${b.n}<span>${b.p}원</span></h3><p>${b.d}</p><span class="tag">${b.t}</span></article>`).join('');
+  document.getElementById('bread').innerHTML=breads.map(b=>`<option>${b.n}</option>`).join('');
+  const times=[['07:00','식빵 · 크루아상 · 소금빵',100],['10:30','바게트 · 캄파뉴',70],['13:00','바게트 · 소금빵',55],['16:00','마지막 판 · 바게트',35]];
+  document.getElementById('times').innerHTML=times.map(t=>`<div class="row"><b>${t[0]}</b><div class="bar"><div style="width:${t[2]}%">${t[1]}</div></div></div>`).join('');
+  const d=new Date();d.setDate(d.getDate()+1);
+  const pad=n=>String(n).padStart(2,'0');
+  document.getElementById('day').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  document.getElementById('f').addEventListener('submit',e=>{
+    e.preventDefault();
+    const nm=document.getElementById('nm').value.trim();
+    const ok=document.getElementById('ok');
+    ok.textContent=`${nm}님, ${document.getElementById('bread').value} ${document.getElementById('qty').value}개 예약 요청을 확인했어요. (예시 사이트라 실제로 전송되지는 않습니다)`;
+  });
+}
+</script>
+</body>
+</html>
